@@ -1,0 +1,21 @@
+# 构建产物 / 打包结果（用 build.ps1 重新生成，不入库）
+dist/
+release/
+installer/_build/
+
+# 日志与调试
+debug.log
+*.log
+
+# Python 缓存
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# 编辑器 / 系统
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
