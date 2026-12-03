@@ -1,0 +1,10 @@
+# runtime (already vendored under vendor/)
+pillow>=13.0
+pystray>=0.19
+tkinterdnd2>=0.7
+
+# build only
+pyinstaller>=6.22
+
+# optional: HEIC/HEIF input (adds ~25 MB)
+# pillow-heif>=1.9
