@@ -20,13 +20,26 @@ Windows 上的轻量批量图片工具：转格式、改尺寸、压缩、批量
 | 开机启动 | 设置里勾选，写入当前用户启动项，登录后静默进入托盘 |
 | 轻量/快启动 | 窗口约 0.4 秒出现；常驻后靠快捷键唤醒，无启动等待 |
 
+## 获取程序
+
+仓库只放源码，不含打包好的 exe 和安装包（`dist/`、`release/` 已被 `.gitignore` 排除）。两种用法：
+
+```powershell
+# A. 直接从源码运行：依赖已内置在 vendor\，无需 pip
+pythonw PicKit.pyw
+
+# B. 打包成独立程序（约 43 MB，拷到别的电脑不用装 Python）
+.\build.ps1        # 生成 dist\PicKit\PicKit.exe
+```
+
+需要 Windows 10/11 + Python 3.13（`vendor/` 里的 Pillow 是 3.13 的构建）。
+
 ## 快速开始
 
-1. 运行 `dist\PicKit\PicKit.exe`（或先执行 `install.ps1` 安装到用户目录并创建桌面快捷方式）。
-   1. 把图片或文件夹拖进窗口（也可以「添加图片」「添加文件夹」「粘贴」）。
-
-2. 右侧设置输出格式、尺寸、压缩、重命名和输出位置。
-3. 点「开始处理」，完成后在列表里看到每张图的结果；失败会单独提示。
+1. 启动 PicKit（上面 A / B 任一方式，或已安装的版本）。
+2. 把图片或文件夹拖进窗口（也可以「添加图片」「添加文件夹」「粘贴」）。
+3. 右侧设置输出格式、尺寸、压缩、重命名和输出位置。
+4. 点「开始处理」，完成后在列表里看到每张图的结果；失败会单独提示。
 
 ## 快捷键
 
@@ -50,20 +63,38 @@ Windows 上的轻量批量图片工具：转格式、改尺寸、压缩、批量
 `HKCU\Software\Microsoft\Windows\CurrentVersion\Run`，启动参数为 `--minimized`。
 如果把程序目录移动了位置，请先取消勾选、再重新勾选一次，让启动项指向新路径。
 
-## 发布 / 拷到别的电脑
+## 制作安装包 / 拷到别的电脑
 
-```
-release/
-└── PicKit-Setup-1.0.exe   ← 唯一的安装包（约 20 MB，单文件）
+安装包不在仓库里，需本地生成，产物为 `release\PicKit-Setup-1.0.exe`（单文件约 20 MB）。
+
+```powershell
+# 1) 先打包程序本体
+.\build.ps1
+
+# 2) 把 dist\PicKit 压成 payload.zip
+Add-Type -AssemblyName System.IO.Compression.FileSystem
+[System.IO.Compression.ZipFile]::CreateFromDirectory(
+    "$PWD\dist\PicKit", "$env:TEMP\payload.zip", "Optimal", $false)
+
+# 3) 用系统自带 csc（.NET Framework 4.8）把 payload 内嵌进安装包
+& "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe" `
+    /target:winexe /out:release\PicKit-Setup-1.0.exe `
+    /win32icon:assets\app.ico /win32manifest:installer\app.manifest `
+    "/resource:$env:TEMP\payload.zip,payload.zip" `
+    /r:System.Windows.Forms.dll /r:System.Drawing.dll `
+    /r:System.IO.Compression.dll /r:System.IO.Compression.FileSystem.dll `
+    installer\Setup.cs
 ```
 
 双击安装包 → 选择安装位置（默认 %LOCALAPPDATA%\Programs\PicKit）→ 勾选是否创建桌面快捷方式
 → 安装进度 → 可直接运行。卸载用安装目录里的 uninstall.bat，或控制面板「应用和功能」。
-安装包源码在 `installer/Setup.cs`，用 csc 编译，不依赖第三方打包工具。
+安装包界面与安装逻辑都在 `installer/Setup.cs`，不依赖第三方打包工具。
+要直接分发给别人，把生成的 exe 传到 GitHub Releases，不必提交进仓库。
 
 ## 安装到本机（可选）
 
 ```powershell
+# 需先执行 .\build.ps1 生成 dist\PicKit
 # 复制到 %LOCALAPPDATA%\Programs\PicKit，并在桌面和开始菜单创建快捷方式
 powershell -ExecutionPolicy Bypass -File .\install.ps1
 ```
@@ -88,9 +119,12 @@ PicKit/
 ├── assets/app.ico
 ├── vendor/               依赖（Pillow / pystray / tkinterdnd2 / PyInstaller）
 ├── tools/                自测、取样、打包辅助脚本
-├── dist/PicKit/          打包产物（exe + _internal）
+├── dist/PicKit/          打包产物（exe + _internal，本地生成，不入库）
+├── release/              安装包输出目录（本地生成，不入库）
+├── installer/            安装包源码（Setup.cs + 清单文件）
 ├── build.ps1             重新打包
-└── install.ps1           安装到用户目录并建快捷方式
+├── install.ps1           安装到用户目录并建快捷方式
+└── .gitignore
 ```
 
 ## 开发与测试
@@ -112,4 +146,4 @@ python tools\grab_test.py   # 热键 -> 剪贴板 -> 列表 全链路
 - GIF / 动画 WebP 只取第一帧。
 - 抓取选中依赖文件管理器对 `Ctrl+C` 的响应（资源管理器、桌面、多数第三方文件管理器都支持）；
   如果某个环境不响应，用「粘贴」把已经复制的文件加进来。
-- 安装包约 43MB，主要来自 Tk 与 Pillow。
+- 打包产物约 43 MB、安装包约 20 MB，体积主要来自 Tk 与 Pillow。
