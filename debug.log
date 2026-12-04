@@ -1,0 +1,16 @@
+[34588:29204:1203/102523.650:WARNING:kernel_parameter_setter.cc(345)] [BatchSetter] Commit failed, item_count=28 bytes=240 status=1
+[34588:29204:1203/102523.650:WARNING:kernel_parameter_setter.cc(150)] [KernelParameterSetter] NotifyDoublePinyinSchemeChanged failed, scheme=Sogou status=1
+[34588:29204:1203/102523.650:WARNING:t_skinfilemap.cpp(63)] SGRenderLog:CheckUpdate newMem.OpenMem Suc, szNewMem:Local\sgime_skin.v12.filemap.sogouime
+[34588:29204:1203/102523.650:WARNING:t_skinfilemap.cpp(65)] SGRenderLog:CheckUpdate finish: old version:1
+[34588:29204:1203/102523.650:WARNING:t_skinfilemap.cpp(67)] SGRenderLog:CheckUpdate finish: new version:12
+[34588:29204:1203/102523.679:WARNING:kernel_parameter_setter.cc(345)] [BatchSetter] Commit failed, item_count=28 bytes=240 status=1
+[34588:29204:1203/102523.679:WARNING:kernel_parameter_setter.cc(150)] [KernelParameterSetter] NotifyDoublePinyinSchemeChanged failed, scheme=Sogou status=1
+[34588:29204:1203/102524.743:WARNING:kernel_parameter_setter.cc(345)] [BatchSetter] Commit failed, item_count=28 bytes=240 status=1
+[34588:29204:1203/102524.743:WARNING:kernel_parameter_setter.cc(150)] [KernelParameterSetter] NotifyDoublePinyinSchemeChanged failed, scheme=Sogou status=1
+[20704:7816:1203/102529.953:WARNING:kernel_parameter_setter.cc(345)] [BatchSetter] Commit failed, item_count=28 bytes=240 status=1
+[20704:7816:1203/102529.953:WARNING:kernel_parameter_setter.cc(150)] [KernelParameterSetter] NotifyDoublePinyinSchemeChanged failed, scheme=Sogou status=1
+[20704:7816:1203/102529.953:WARNING:t_skinfilemap.cpp(63)] SGRenderLog:CheckUpdate newMem.OpenMem Suc, szNewMem:Local\sgime_skin.v12.filemap.sogouime
+[20704:7816:1203/102529.953:WARNING:t_skinfilemap.cpp(65)] SGRenderLog:CheckUpdate finish: old version:1
+[20704:7816:1203/102529.953:WARNING:t_skinfilemap.cpp(67)] SGRenderLog:CheckUpdate finish: new version:12
+[20704:7816:1203/102529.983:WARNING:kernel_parameter_setter.cc(345)] [BatchSetter] Commit failed, item_count=28 bytes=240 status=1
+[20704:7816:1203/102529.983:WARNING:kernel_parameter_setter.cc(150)] [KernelParameterSetter] NotifyDoublePinyinSchemeChanged failed, scheme=Sogou status=1

@@ -1,10 +1,7 @@
-# 构建产物 / 打包结果（用 build.ps1 重新生成，不入库）
-dist/
-release/
+# 构建产物 dist/ 与安装包 release/ 按要求一并入库（可用 build.ps1 重新生成）
 installer/_build/
 
 # 日志与调试
-debug.log
 *.log
 
 # Python 缓存
